@@ -60,3 +60,5 @@ header.wrap .logo{width:265px;height:auto;max-width:100%;display:block}header.wr
 
 /* Improve orange control contrast without changing the brand color. */
 .button,.footer-wa-button{color:#082752}.button:hover{color:#fff}
+
+.buyer-planning{border-top:1px solid #dce4ef}.buyer-planning>p,.buyer-planning li{max-width:900px;line-height:1.85}.buyer-planning-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:26px 0}.buyer-planning h3{margin-top:25px}@media(max-width:640px){.buyer-planning-grid{grid-template-columns:1fr;gap:12px}}
