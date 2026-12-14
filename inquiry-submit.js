@@ -26,6 +26,7 @@ window.sendPackagingInquiry = async function(form, body, subject, whatsapp, stat
     status.textContent='Your enquiry was submitted. Thank you for sharing your requirements.';
     form.reset();
   } catch(error) {
+    window.trackPackagingEvent?.('inquiry_error',{form_id:form.id,error_type:'submission_failed'});
     status.textContent='Your enquiry could not be submitted. Your details are still here. Please try again, use WhatsApp or email sixboxpack@gmail.com.';
   } finally { form.dataset.submitting = 'false'; buttons.forEach(b=>b.disabled=false); }
 };
