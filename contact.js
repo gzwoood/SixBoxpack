@@ -2,14 +2,21 @@ document.getElementById('contact-inquiry').addEventListener('submit',e=>{e.preve
 
 // Carry only the selected product name into the enquiry; never interpret it as HTML.
 (() => {
-  const product = new URLSearchParams(location.search).get('product');
+  const params = new URLSearchParams(location.search);
+  const product = params.get('product');
+  const type = document.getElementById('inquiry-type');
+  if (type && !type.value && (product?.trim() || params.get('quote') === '1')) {
+    type.value = 'Custom packaging quotation';
+    type.selectedOptions[0].defaultSelected = true;
+  }
   const field = document.getElementById('inquiry-product');
   if (!product || !field || field.value.trim()) return;
   const name = product.replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 250);
   if (!name) return;
-  field.value = name;
+  field.defaultValue = field.value = name;
   const notice = document.createElement('p');
   notice.className = 'selected-product-note';
   notice.textContent = 'Enquiring about: ' + name + '. You can edit the product details below.';
   field.closest('form').prepend(notice);
+  field.addEventListener?.('input', () => { notice.hidden = field.value !== name; });
 })();

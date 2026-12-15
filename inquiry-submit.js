@@ -2,7 +2,7 @@
 window.sendPackagingInquiry = async function(form, body, subject, whatsapp, status) {
   const config = window.sixboxpackInquiry || {};
   const buttons = [...form.querySelectorAll('button[type="submit"]')];
-  const launch = url => { const a=document.createElement('a'); a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; a.click(); };
+  const launch = url => { const a=document.createElement('a'); if(a.dataset) a.dataset.analyticsTracked='true'; a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; a.click(); };
   if (whatsapp) {
     window.trackPackagingEvent?.('contact_click',{contact_method:'whatsapp',form_id:form.id});
     status.textContent='Your message is ready. Complete sending in WhatsApp.';

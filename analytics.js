@@ -4,8 +4,17 @@
   window.dataLayer=window.dataLayer||[];
   window.gtag=function(){window.dataLayer.push(arguments);};
   gtag('js',new Date());
+  // Only controlled campaign labels enter analytics. Never pass the full query.
+  const campaign = {};
+  if (location.search) {
+    const query = new URLSearchParams(location.search);
+    for (const [tag,key] of [['source','source'],['medium','medium'],['campaign','name'],['content','content']]) {
+      const label = query.get('utm_'+tag);
+      if (label && /^[a-z][a-z0-9_-]{0,59}$/i.test(label)) campaign['campaign_'+key] = label;
+    }
+  }
   gtag('config','G-0P5D4368DQ',{
-    send_page_view:true,
+    send_page_view:true, ...campaign,
     page_location:location.origin+location.pathname,
     page_referrer:document.referrer ? document.referrer.split('?')[0].split('#')[0] : '',
     allow_google_signals:false,
@@ -28,6 +37,8 @@
     const href=link.getAttribute('href');
     const channel=href.startsWith('https://wa.me/')?'whatsapp':href.startsWith('mailto:')?'email':href.startsWith('tel:')?'phone':null;
     if(channel && !link.dataset.analyticsTracked)window.trackPackagingEvent('contact_click',{contact_method:channel});
-    if(link.classList.contains('product-quote-link'))window.trackPackagingEvent('quote_click',{link_type:'product_card'});
+    const entry = link.dataset.quote || (link.classList.contains('product-quote-link') ? 'product_card' :
+      href.includes('#contact-inquiry') || href==='#brief' || href==='#footer-quote-form' ? 'page_cta' : '');
+    if(entry) window.trackPackagingEvent('quote_click',{link_type:entry});
   });
 })();

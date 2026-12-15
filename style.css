@@ -66,3 +66,13 @@ header.wrap .logo{width:265px;height:auto;max-width:100%;display:block}header.wr
 #brief input{display:block;width:100%;min-width:0;padding:12px;border:1px solid #c7d2e0;background:#fff;color:var(--ink);font:inherit;margin:7px 0 16px}#brief button:disabled{opacity:.65;cursor:wait}#brief #status{line-height:1.6;overflow-wrap:anywhere}
 
 .catalog-body .product-quote-link{display:block;margin-top:16px;font-weight:700}.catalog-body .product-whatsapp-link{display:inline-block;margin-top:10px;font-size:12px}.selected-product-note{padding:14px 16px;background:#f1f5fa;border-left:3px solid var(--blue);color:var(--blue);overflow-wrap:anywhere}#contact-inquiry{scroll-margin-top:24px}
+
+/* Direct quote and messaging choices */
+.quote-actions{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.quote-wa,.book-fast a{font-weight:700;color:#003b8e;text-decoration:underline;text-underline-offset:3px}
+.quote-wa{padding:12px 0}
+.book-fast{padding-left:16px;border-left:3px solid #ff8600;margin:0 0 22px;color:#263e60;font-size:15px;line-height:1.5;max-width:530px}
+.book-fast a{font-size:18px}
+.book-fast div{margin-top:7px}
+#contact-inquiry,#book-pricing{scroll-margin-top:130px}
+@media(max-width:480px){.quote-actions{gap:6px 16px}.quote-actions .button{padding:14px 16px}.book-fast a{font-size:16px}}
