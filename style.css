@@ -76,3 +76,56 @@ header.wrap .logo{width:265px;height:auto;max-width:100%;display:block}header.wr
 .book-fast div{margin-top:7px}
 #contact-inquiry,#book-pricing{scroll-margin-top:130px}
 @media(max-width:480px){.quote-actions{gap:6px 16px}.quote-actions .button{padding:14px 16px}.book-fast a{font-size:16px}}
+
+/* Magnetic gift box buying guide */
+.mag-detail .subhero>.wrap{padding-block:40px;gap:clamp(28px,5vw,80px)}
+.mag-detail .subhero h1{max-width:560px;text-wrap:balance}
+.mag-detail .subhero p:not(.eyebrow){color:#425873}
+.mag-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:28px;font-size:14px;color:var(--blue);font-weight:bold}
+.mag-gallery{display:grid;grid-template-columns:1fr 18%;gap:12px;margin:0;max-width:510px;width:100%;justify-self:center;align-items:stretch}
+.mag-gallery img{display:block;width:100%;height:auto;aspect-ratio:1;mix-blend-mode:normal;border-radius:8px}
+.mag-thumbs{display:grid;grid-template-rows:repeat(4,1fr);gap:6px}
+.mag-thumbs button{border:2px solid transparent;padding:3px;cursor:pointer;background:white;border-radius:10px;display:grid;place-items:center;min-width:0}
+.mag-thumbs [aria-pressed=true]{border-color:var(--blue)}
+.mag-thumbs button:hover{border-color:#b45100}
+.mag-gallery figcaption{font-size:13px;color:#405473;text-align:center}
+.mag-choice,.mag-logo{padding-block:clamp(36px,5vw,70px);border-bottom:1px solid #d9e2ef}
+.mag-choice .eyebrow,.mag-logo .eyebrow{margin-bottom:12px}
+.mag-compare,.mag-finishes{display:grid;gap:32px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:32px}
+.mag-compare article{display:flex;flex-direction:column;border-top:2px solid var(--orange);padding-top:20px}
+.mag-compare a{margin-top:auto;align-self:start}
+.mag-choice h3,.mag-logo h3{margin:0 0 10px;font-size:22px;color:var(--blue);line-height:1.3}
+.mag-compare p,.mag-finishes p,.mag-logo>p:not(.eyebrow),.mag-faq p{margin:0 0 14px;color:#425873;max-width:74ch}
+.mag-logo{border-top:1px solid #d9e2ef}
+.mag-logo>p:not(.eyebrow){margin-top:16px}
+.mag-finishes{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:10px}
+.mag-finishes img{display:block;width:100%;height:auto;aspect-ratio:1.7;object-fit:cover;border-radius:8px;margin-bottom:18px}
+.mag-faq{margin:32px 0}
+.mag-faq details{border-bottom:1px solid #d9e2ef}
+.mag-faq summary{cursor:pointer;color:var(--blue);font-weight:700;padding:16px 0}
+.mag-faq a,.mag-links a:hover,.mag-detail .text-link:hover{text-decoration:underline;color:var(--blue)}
+.mag-detail .button{color:#152740}
+@media(max-width:850px){
+ .mag-detail .subhero>.wrap{grid-template-columns:1fr;padding-block:26px}
+ .mag-gallery{max-width:420px}
+ .mag-compare,.mag-finishes{grid-template-columns:1fr;gap:24px}
+ .mag-finishes article{display:grid;grid-template-columns:30% 1fr;column-gap:16px}
+ .mag-finishes img{grid-row:span 2;aspect-ratio:1;margin-bottom:0}
+ .mag-finishes h3{font-size:19px}
+ .mag-finishes p,.mag-compare p{font-size:15px;margin-bottom:10px}
+ .mag-links{font-size:13px;margin-top:20px;gap:10px 16px}
+}
+@media(max-width:480px){.mag-gallery{gap:8px}.mag-thumbs button{padding:1px}.mag-thumbs{gap:4px}.mag-detail .subhero h1{font-size:34px}.mag-detail .subhero p:not(.eyebrow){font-size:15px}}
+.mag-apparel{display:grid;grid-template-columns:minmax(240px,32%) 1fr;gap:clamp(24px,4vw,64px);align-items:center;margin:35px 0}
+.mag-apparel img{display:block;width:100%;height:auto;border-radius:8px}
+.mag-apparel h3{margin:0;color:var(--blue);font-size:22px}
+@media(max-width:850px){
+ .mag-apparel{grid-template-columns:1fr}
+ .mag-detail .subhero>.wrap{gap:16px}
+ .mag-detail .subhero>.wrap>div:first-child{display:contents}
+ .mag-detail .subhero .breadcrumbs,.mag-detail .subhero h1,.mag-detail .subhero p:not(.eyebrow),.mag-links{margin:0}
+ .mag-detail .subhero .eyebrow{display:none}
+ .mag-gallery{grid-row:3;max-width:345px;row-gap:5px}
+ .mag-detail .quote-actions{grid-row:4;justify-content:center}
+ .mag-links{gap:12px;justify-content:space-between;font-size:12px}
+}
